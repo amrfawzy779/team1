@@ -1,0 +1,484 @@
+Archive member included because of file (symbol)
+
+d:/embeded_system/sdk_win_64/sdk_win_64/winavr/bin/../lib/gcc/avr/4.3.3/avr5\libgcc.a(_udivmodhi4.o)
+                              ./source/LCD_PROGRAM.o (__udivmodhi4)
+d:/embeded_system/sdk_win_64/sdk_win_64/winavr/bin/../lib/gcc/avr/4.3.3/avr5\libgcc.a(_divmodhi4.o)
+                              ./source/main.o (__divmodhi4)
+d:/embeded_system/sdk_win_64/sdk_win_64/winavr/bin/../lib/gcc/avr/4.3.3/avr5\libgcc.a(_exit.o)
+                              d:/embeded_system/sdk_win_64/sdk_win_64/winavr/bin/../lib/gcc/avr/4.3.3/../../../../avr/lib/avr5/crtm32.o (exit)
+d:/embeded_system/sdk_win_64/sdk_win_64/winavr/bin/../lib/gcc/avr/4.3.3/avr5\libgcc.a(_copy_data.o)
+                              ./source/KEYPAD_PROGRAM.o (__do_copy_data)
+d:/embeded_system/sdk_win_64/sdk_win_64/winavr/bin/../lib/gcc/avr/4.3.3/avr5\libgcc.a(_clear_bss.o)
+                              ./source/EXTI_PROGAM.o (__do_clear_bss)
+
+Memory Configuration
+
+Name             Origin             Length             Attributes
+text             0x00000000         0x00020000         xr
+data             0x00800060         0x0000ffa0         rw !x
+eeprom           0x00810000         0x00010000         rw !x
+fuse             0x00820000         0x00000400         rw !x
+lock             0x00830000         0x00000400         rw !x
+signature        0x00840000         0x00000400         rw !x
+*default*        0x00000000         0xffffffff
+
+Linker script and memory map
+
+LOAD d:/embeded_system/sdk_win_64/sdk_win_64/winavr/bin/../lib/gcc/avr/4.3.3/../../../../avr/lib/avr5/crtm32.o
+LOAD ./source/DIO.o
+LOAD ./source/EXTI_PROGAM.o
+LOAD ./source/KEYPAD_PROGRAM.o
+LOAD ./source/LCD_PROGRAM.o
+LOAD ./source/main.o
+LOAD d:/embeded_system/sdk_win_64/sdk_win_64/winavr/bin/../lib/gcc/avr/4.3.3/avr5\libgcc.a
+LOAD d:/embeded_system/sdk_win_64/sdk_win_64/winavr/bin/../lib/gcc/avr/4.3.3/../../../../avr/lib/avr5\libc.a
+LOAD d:/embeded_system/sdk_win_64/sdk_win_64/winavr/bin/../lib/gcc/avr/4.3.3/avr5\libgcc.a
+
+.hash
+ *(.hash)
+
+.dynsym
+ *(.dynsym)
+
+.dynstr
+ *(.dynstr)
+
+.gnu.version
+ *(.gnu.version)
+
+.gnu.version_d
+ *(.gnu.version_d)
+
+.gnu.version_r
+ *(.gnu.version_r)
+
+.rel.init
+ *(.rel.init)
+
+.rela.init
+ *(.rela.init)
+
+.rel.text
+ *(.rel.text)
+ *(.rel.text.*)
+ *(.rel.gnu.linkonce.t*)
+
+.rela.text
+ *(.rela.text)
+ *(.rela.text.*)
+ *(.rela.gnu.linkonce.t*)
+
+.rel.fini
+ *(.rel.fini)
+
+.rela.fini
+ *(.rela.fini)
+
+.rel.rodata
+ *(.rel.rodata)
+ *(.rel.rodata.*)
+ *(.rel.gnu.linkonce.r*)
+
+.rela.rodata
+ *(.rela.rodata)
+ *(.rela.rodata.*)
+ *(.rela.gnu.linkonce.r*)
+
+.rel.data
+ *(.rel.data)
+ *(.rel.data.*)
+ *(.rel.gnu.linkonce.d*)
+
+.rela.data
+ *(.rela.data)
+ *(.rela.data.*)
+ *(.rela.gnu.linkonce.d*)
+
+.rel.ctors
+ *(.rel.ctors)
+
+.rela.ctors
+ *(.rela.ctors)
+
+.rel.dtors
+ *(.rel.dtors)
+
+.rela.dtors
+ *(.rela.dtors)
+
+.rel.got
+ *(.rel.got)
+
+.rela.got
+ *(.rela.got)
+
+.rel.bss
+ *(.rel.bss)
+
+.rela.bss
+ *(.rela.bss)
+
+.rel.plt
+ *(.rel.plt)
+
+.rela.plt
+ *(.rela.plt)
+
+.text           0x00000000      0xbbe
+ *(.vectors)
+ .vectors       0x00000000       0x54 d:/embeded_system/sdk_win_64/sdk_win_64/winavr/bin/../lib/gcc/avr/4.3.3/../../../../avr/lib/avr5/crtm32.o
+                0x00000000                __vectors
+                0x00000000                __vector_default
+ *(.vectors)
+ *(.progmem.gcc*)
+ *(.progmem*)
+                0x00000054                . = ALIGN (0x2)
+                0x00000054                __trampolines_start = .
+ *(.trampolines)
+ .trampolines   0x00000054        0x0 linker stubs
+ *(.trampolines*)
+                0x00000054                __trampolines_end = .
+ *(.jumptables)
+ *(.jumptables*)
+ *(.lowtext)
+ *(.lowtext*)
+                0x00000054                __ctors_start = .
+ *(.ctors)
+                0x00000054                __ctors_end = .
+                0x00000054                __dtors_start = .
+ *(.dtors)
+                0x00000054                __dtors_end = .
+ SORT(*)(.ctors)
+ SORT(*)(.dtors)
+ *(.init0)
+ .init0         0x00000054        0x0 d:/embeded_system/sdk_win_64/sdk_win_64/winavr/bin/../lib/gcc/avr/4.3.3/../../../../avr/lib/avr5/crtm32.o
+                0x00000054                __init
+ *(.init0)
+ *(.init1)
+ *(.init1)
+ *(.init2)
+ .init2         0x00000054        0xc d:/embeded_system/sdk_win_64/sdk_win_64/winavr/bin/../lib/gcc/avr/4.3.3/../../../../avr/lib/avr5/crtm32.o
+ *(.init2)
+ *(.init3)
+ *(.init3)
+ *(.init4)
+ .init4         0x00000060       0x16 d:/embeded_system/sdk_win_64/sdk_win_64/winavr/bin/../lib/gcc/avr/4.3.3/avr5\libgcc.a(_copy_data.o)
+                0x00000060                __do_copy_data
+ .init4         0x00000076       0x10 d:/embeded_system/sdk_win_64/sdk_win_64/winavr/bin/../lib/gcc/avr/4.3.3/avr5\libgcc.a(_clear_bss.o)
+                0x00000076                __do_clear_bss
+ *(.init4)
+ *(.init5)
+ *(.init5)
+ *(.init6)
+ *(.init6)
+ *(.init7)
+ *(.init7)
+ *(.init8)
+ *(.init8)
+ *(.init9)
+ .init9         0x00000086        0x8 d:/embeded_system/sdk_win_64/sdk_win_64/winavr/bin/../lib/gcc/avr/4.3.3/../../../../avr/lib/avr5/crtm32.o
+ *(.init9)
+ *(.text)
+ .text          0x0000008e        0x4 d:/embeded_system/sdk_win_64/sdk_win_64/winavr/bin/../lib/gcc/avr/4.3.3/../../../../avr/lib/avr5/crtm32.o
+                0x0000008e                __vector_12
+                0x0000008e                __bad_interrupt
+                0x0000008e                __vector_6
+                0x0000008e                __vector_11
+                0x0000008e                __vector_13
+                0x0000008e                __vector_17
+                0x0000008e                __vector_19
+                0x0000008e                __vector_7
+                0x0000008e                __vector_5
+                0x0000008e                __vector_4
+                0x0000008e                __vector_9
+                0x0000008e                __vector_15
+                0x0000008e                __vector_8
+                0x0000008e                __vector_14
+                0x0000008e                __vector_10
+                0x0000008e                __vector_16
+                0x0000008e                __vector_18
+                0x0000008e                __vector_20
+ .text          0x00000092        0x0 ./source/DIO.o
+ .text          0x00000092        0x0 ./source/EXTI_PROGAM.o
+ .text          0x00000092        0x0 ./source/KEYPAD_PROGRAM.o
+ .text          0x00000092        0x0 ./source/LCD_PROGRAM.o
+ .text          0x00000092        0x0 ./source/main.o
+ .text          0x00000092        0x0 d:/embeded_system/sdk_win_64/sdk_win_64/winavr/bin/../lib/gcc/avr/4.3.3/avr5\libgcc.a(_udivmodhi4.o)
+ .text          0x00000092        0x0 d:/embeded_system/sdk_win_64/sdk_win_64/winavr/bin/../lib/gcc/avr/4.3.3/avr5\libgcc.a(_divmodhi4.o)
+ .text          0x00000092        0x0 d:/embeded_system/sdk_win_64/sdk_win_64/winavr/bin/../lib/gcc/avr/4.3.3/avr5\libgcc.a(_exit.o)
+ .text          0x00000092        0x0 d:/embeded_system/sdk_win_64/sdk_win_64/winavr/bin/../lib/gcc/avr/4.3.3/avr5\libgcc.a(_copy_data.o)
+ .text          0x00000092        0x0 d:/embeded_system/sdk_win_64/sdk_win_64/winavr/bin/../lib/gcc/avr/4.3.3/avr5\libgcc.a(_clear_bss.o)
+                0x00000092                . = ALIGN (0x2)
+ *(.text.*)
+ .text.MDIO_voidInit
+                0x00000092       0x1a ./source/DIO.o
+                0x00000092                MDIO_voidInit
+ .text.MDIO_voidSetPINDirection
+                0x000000ac      0x104 ./source/DIO.o
+                0x000000ac                MDIO_voidSetPINDirection
+ .text.MDIO_voidSetPinValue
+                0x000001b0      0x104 ./source/DIO.o
+                0x000001b0                MDIO_voidSetPinValue
+ .text.MDIO_voidTogglePinValue
+                0x000002b4       0x72 ./source/DIO.o
+                0x000002b4                MDIO_voidTogglePinValue
+ .text.MDIO_voidSetPortDirection
+                0x00000326       0x26 ./source/DIO.o
+                0x00000326                MDIO_voidSetPortDirection
+ .text.MDIO_voidSetPortValue
+                0x0000034c       0x26 ./source/DIO.o
+                0x0000034c                MDIO_voidSetPortValue
+ .text.MDIO_PinstatusGetPinValue
+                0x00000372       0x3c ./source/DIO.o
+                0x00000372                MDIO_PinstatusGetPinValue
+ .text.MEXTI_voidConfig
+                0x000003ae       0x4c ./source/EXTI_PROGAM.o
+                0x000003ae                MEXTI_voidConfig
+ .text.MEXTI_voidEnable
+                0x000003fa       0x28 ./source/EXTI_PROGAM.o
+                0x000003fa                MEXTI_voidEnable
+ .text.MEXTI_voidDisable
+                0x00000422       0x28 ./source/EXTI_PROGAM.o
+                0x00000422                MEXTI_voidDisable
+ .text.MEXTI_voidClearFlag
+                0x0000044a       0x28 ./source/EXTI_PROGAM.o
+                0x0000044a                MEXTI_voidClearFlag
+ .text.MEXTI_voidSetCallBack
+                0x00000472       0x36 ./source/EXTI_PROGAM.o
+                0x00000472                MEXTI_voidSetCallBack
+ .text.__vector_1
+                0x000004a8       0x52 ./source/EXTI_PROGAM.o
+                0x000004a8                __vector_1
+ .text.__vector_2
+                0x000004fa       0x52 ./source/EXTI_PROGAM.o
+                0x000004fa                __vector_2
+ .text.__vector_3
+                0x0000054c       0x52 ./source/EXTI_PROGAM.o
+                0x0000054c                __vector_3
+ .text.KEYPAD_u8GetPressedKey
+                0x0000059e       0xfa ./source/KEYPAD_PROGRAM.o
+                0x0000059e                KEYPAD_u8GetPressedKey
+ .text.KEYPAD_voidInit
+                0x00000698       0x52 ./source/KEYPAD_PROGRAM.o
+                0x00000698                KEYPAD_voidInit
+ .text.LCD_voidWriteChar
+                0x000006ea       0x44 ./source/LCD_PROGRAM.o
+                0x000006ea                LCD_voidWriteChar
+ .text.LCD_voidWrite_s32Number
+                0x0000072e       0xc4 ./source/LCD_PROGRAM.o
+                0x0000072e                LCD_voidWrite_s32Number
+ .text.HLCD_voidSendData
+                0x000007f2       0x40 ./source/LCD_PROGRAM.o
+                0x000007f2                HLCD_voidSendData
+ .text.HLCD_voidDisplayNumberUNSigned
+                0x00000832       0x6c ./source/LCD_PROGRAM.o
+                0x00000832                HLCD_voidDisplayNumberUNSigned
+ .text.HLCD_voidSendString
+                0x0000089e       0x1a ./source/LCD_PROGRAM.o
+                0x0000089e                HLCD_voidSendString
+ .text.HLCD_voidSendCommand
+                0x000008b8       0x40 ./source/LCD_PROGRAM.o
+                0x000008b8                HLCD_voidSendCommand
+ .text.HLCD_voidGoToPos
+                0x000008f8       0x1a ./source/LCD_PROGRAM.o
+                0x000008f8                HLCD_voidGoToPos
+ .text.HLCD_voidSendSpecialCharacter
+                0x00000912       0x5a ./source/LCD_PROGRAM.o
+                0x00000912                HLCD_voidSendSpecialCharacter
+ .text.HLCD_voidClearDisplay
+                0x0000096c       0x10 ./source/LCD_PROGRAM.o
+                0x0000096c                HLCD_voidClearDisplay
+ .text.HLCD_voidInit
+                0x0000097c       0x42 ./source/LCD_PROGRAM.o
+                0x0000097c                HLCD_voidInit
+ .text.main     0x000009be      0x1ae ./source/main.o
+                0x000009be                main
+ .text.libgcc   0x00000b6c       0x28 d:/embeded_system/sdk_win_64/sdk_win_64/winavr/bin/../lib/gcc/avr/4.3.3/avr5\libgcc.a(_udivmodhi4.o)
+                0x00000b6c                __udivmodhi4
+ .text.libgcc   0x00000b94       0x26 d:/embeded_system/sdk_win_64/sdk_win_64/winavr/bin/../lib/gcc/avr/4.3.3/avr5\libgcc.a(_divmodhi4.o)
+                0x00000b94                __divmodhi4
+                0x00000b94                _div
+ .text.libgcc   0x00000bba        0x0 d:/embeded_system/sdk_win_64/sdk_win_64/winavr/bin/../lib/gcc/avr/4.3.3/avr5\libgcc.a(_exit.o)
+ .text.libgcc   0x00000bba        0x0 d:/embeded_system/sdk_win_64/sdk_win_64/winavr/bin/../lib/gcc/avr/4.3.3/avr5\libgcc.a(_copy_data.o)
+ .text.libgcc   0x00000bba        0x0 d:/embeded_system/sdk_win_64/sdk_win_64/winavr/bin/../lib/gcc/avr/4.3.3/avr5\libgcc.a(_clear_bss.o)
+                0x00000bba                . = ALIGN (0x2)
+ *(.fini9)
+ .fini9         0x00000bba        0x0 d:/embeded_system/sdk_win_64/sdk_win_64/winavr/bin/../lib/gcc/avr/4.3.3/avr5\libgcc.a(_exit.o)
+                0x00000bba                exit
+                0x00000bba                _exit
+ *(.fini9)
+ *(.fini8)
+ *(.fini8)
+ *(.fini7)
+ *(.fini7)
+ *(.fini6)
+ *(.fini6)
+ *(.fini5)
+ *(.fini5)
+ *(.fini4)
+ *(.fini4)
+ *(.fini3)
+ *(.fini3)
+ *(.fini2)
+ *(.fini2)
+ *(.fini1)
+ *(.fini1)
+ *(.fini0)
+ .fini0         0x00000bba        0x4 d:/embeded_system/sdk_win_64/sdk_win_64/winavr/bin/../lib/gcc/avr/4.3.3/avr5\libgcc.a(_exit.o)
+ *(.fini0)
+                0x00000bbe                _etext = .
+
+.data           0x00800060       0x30 load address 0x00000bbe
+                0x00800060                PROVIDE (__data_start, .)
+ *(.data)
+ .data          0x00800060        0x0 d:/embeded_system/sdk_win_64/sdk_win_64/winavr/bin/../lib/gcc/avr/4.3.3/../../../../avr/lib/avr5/crtm32.o
+ .data          0x00800060        0x0 ./source/DIO.o
+ .data          0x00800060        0x0 ./source/EXTI_PROGAM.o
+ .data          0x00800060        0x0 ./source/KEYPAD_PROGRAM.o
+ .data          0x00800060        0x0 ./source/LCD_PROGRAM.o
+ .data          0x00800060       0x17 ./source/main.o
+ .data          0x00800077        0x0 d:/embeded_system/sdk_win_64/sdk_win_64/winavr/bin/../lib/gcc/avr/4.3.3/avr5\libgcc.a(_udivmodhi4.o)
+ .data          0x00800077        0x0 d:/embeded_system/sdk_win_64/sdk_win_64/winavr/bin/../lib/gcc/avr/4.3.3/avr5\libgcc.a(_divmodhi4.o)
+ .data          0x00800077        0x0 d:/embeded_system/sdk_win_64/sdk_win_64/winavr/bin/../lib/gcc/avr/4.3.3/avr5\libgcc.a(_exit.o)
+ .data          0x00800077        0x0 d:/embeded_system/sdk_win_64/sdk_win_64/winavr/bin/../lib/gcc/avr/4.3.3/avr5\libgcc.a(_copy_data.o)
+ .data          0x00800077        0x0 d:/embeded_system/sdk_win_64/sdk_win_64/winavr/bin/../lib/gcc/avr/4.3.3/avr5\libgcc.a(_clear_bss.o)
+ *(.data*)
+ .data.Global_u8ArrOfKeyValues
+                0x00800077       0x10 ./source/KEYPAD_PROGRAM.o
+                0x00800077                Global_u8ArrOfKeyValues
+ *(.rodata)
+ *(.rodata*)
+ .rodata.G_u8ArrOfRows
+                0x00800087        0x4 ./source/KEYPAD_PROGRAM.o
+ .rodata.G_u8ArrOfCols
+                0x0080008b        0x4 ./source/KEYPAD_PROGRAM.o
+ *(.gnu.linkonce.d*)
+                0x00800090                . = ALIGN (0x2)
+ *fill*         0x0080008f        0x1 00
+                0x00800090                _edata = .
+                0x00800090                PROVIDE (__data_end, .)
+
+.bss            0x00800090        0x6
+                0x00800090                PROVIDE (__bss_start, .)
+ *(.bss)
+ .bss           0x00800090        0x0 d:/embeded_system/sdk_win_64/sdk_win_64/winavr/bin/../lib/gcc/avr/4.3.3/../../../../avr/lib/avr5/crtm32.o
+ .bss           0x00800090        0x0 ./source/DIO.o
+ .bss           0x00800090        0x0 ./source/EXTI_PROGAM.o
+ .bss           0x00800090        0x0 ./source/KEYPAD_PROGRAM.o
+ .bss           0x00800090        0x0 ./source/LCD_PROGRAM.o
+ .bss           0x00800090        0x0 ./source/main.o
+ .bss           0x00800090        0x0 d:/embeded_system/sdk_win_64/sdk_win_64/winavr/bin/../lib/gcc/avr/4.3.3/avr5\libgcc.a(_udivmodhi4.o)
+ .bss           0x00800090        0x0 d:/embeded_system/sdk_win_64/sdk_win_64/winavr/bin/../lib/gcc/avr/4.3.3/avr5\libgcc.a(_divmodhi4.o)
+ .bss           0x00800090        0x0 d:/embeded_system/sdk_win_64/sdk_win_64/winavr/bin/../lib/gcc/avr/4.3.3/avr5\libgcc.a(_exit.o)
+ .bss           0x00800090        0x0 d:/embeded_system/sdk_win_64/sdk_win_64/winavr/bin/../lib/gcc/avr/4.3.3/avr5\libgcc.a(_copy_data.o)
+ .bss           0x00800090        0x0 d:/embeded_system/sdk_win_64/sdk_win_64/winavr/bin/../lib/gcc/avr/4.3.3/avr5\libgcc.a(_clear_bss.o)
+ *(.bss*)
+ .bss.EXTI0_Callback
+                0x00800090        0x2 ./source/EXTI_PROGAM.o
+                0x00800090                EXTI0_Callback
+ .bss.EXTI1_Callback
+                0x00800092        0x2 ./source/EXTI_PROGAM.o
+                0x00800092                EXTI1_Callback
+ .bss.EXTI2_Callback
+                0x00800094        0x2 ./source/EXTI_PROGAM.o
+                0x00800094                EXTI2_Callback
+ *(COMMON)
+                0x00800096                PROVIDE (__bss_end, .)
+                0x00000bbe                __data_load_start = LOADADDR (.data)
+                0x00000bee                __data_load_end = (__data_load_start + SIZEOF (.data))
+
+.noinit         0x00800096        0x0
+                0x00800096                PROVIDE (__noinit_start, .)
+ *(.noinit*)
+                0x00800096                PROVIDE (__noinit_end, .)
+                0x00800096                _end = .
+                0x00800096                PROVIDE (__heap_start, .)
+
+.eeprom         0x00810000        0x0
+ *(.eeprom*)
+                0x00810000                __eeprom_end = .
+
+.fuse
+ *(.fuse)
+ *(.lfuse)
+ *(.hfuse)
+ *(.efuse)
+
+.lock
+ *(.lock*)
+
+.signature
+ *(.signature*)
+
+.stab           0x00000000     0x1e0c
+ *(.stab)
+ .stab          0x00000000      0x66c ./source/DIO.o
+ .stab          0x0000066c      0x6fc ./source/EXTI_PROGAM.o
+                                0x708 (size before relaxing)
+ .stab          0x00000d68      0x414 ./source/KEYPAD_PROGRAM.o
+                                0x6b4 (size before relaxing)
+ .stab          0x0000117c      0x81c ./source/LCD_PROGRAM.o
+                                0xa44 (size before relaxing)
+ .stab          0x00001998      0x474 ./source/main.o
+                                0x7a4 (size before relaxing)
+
+.stabstr        0x00000000     0x18bc
+ *(.stabstr)
+ .stabstr       0x00000000     0x18bc ./source/DIO.o
+
+.stab.excl
+ *(.stab.excl)
+
+.stab.exclstr
+ *(.stab.exclstr)
+
+.stab.index
+ *(.stab.index)
+
+.stab.indexstr
+ *(.stab.indexstr)
+
+.comment
+ *(.comment)
+
+.debug
+ *(.debug)
+
+.line
+ *(.line)
+
+.debug_srcinfo
+ *(.debug_srcinfo)
+
+.debug_sfnames
+ *(.debug_sfnames)
+
+.debug_aranges
+ *(.debug_aranges)
+
+.debug_pubnames
+ *(.debug_pubnames)
+
+.debug_info
+ *(.debug_info)
+ *(.gnu.linkonce.wi.*)
+
+.debug_abbrev
+ *(.debug_abbrev)
+
+.debug_line
+ *(.debug_line)
+
+.debug_frame
+ *(.debug_frame)
+
+.debug_str
+ *(.debug_str)
+
+.debug_loc
+ *(.debug_loc)
+
+.debug_macinfo
+ *(.debug_macinfo)
+OUTPUT(first.elf elf32-avr)
+LOAD linker stubs
