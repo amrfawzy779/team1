@@ -1,35 +1,48 @@
-/*
- * main.c
- *
- *  Created on: Aug 18, 2026
- *      Author: Amr
- */
 #include <stdio.h>
 #include <util/delay.h>
-
 #include "../include/LIB/BIT_MATH.h"
 #include "../include/LIB/STD_TYPES.h"
-
-// --- DIO Directives ---
 #include "../include/mcal/DIO/DIO_INTERFACE.h"
 #include "../include/hal/KEYPAD/KEYPAD_INTERFACE.h"
 #include "../include/hal/LCD/LCD_INTERFACE.h"
+#include "../include/mcal/TIMERS/TIMERS_INTERFACE.h"
+
+void App_Timer0_OVF_Action(void) {
+    static u8 counter=0;
+    counter++;
+    if(counter == 2560){
+        MTIMR0_voidSetPreloadvAlue(192);
+        counter=0;
+    }
+}
+
+void App_Timer0_CTC_Action(void) {
+    static u8 counter=0;
+    counter++;
+    if(counter == 10000){
+        counter=0;
+    }
+}
 
 int main(void)
 {
-    /* All variables declared at the top (C89) */
     u8  L_u8Key;
     u8  L_u8Operator       = 0;
-    u8  L_u8State          = 0;      /* 0 = 1st number, 1 = 2nd number, 2 = result shown */
+    u8  L_u8State          = 0;
     u8  L_u8DivByZero      = 0;
     s32 L_s32FirstOperand  = 0;
     s32 L_s32SecondOperand = 0;
     s32 L_s32Result        = 0;
 
-    /* HW Initialization */
     MDIO_voidInit();
     KEYPAD_voidInit();
     HLCD_voidInit();
+
+    MTIMER0_voidInit();
+    MTIMR0_voidSetPreloadvAlue(192);
+    MTIMER0_voidSetOVFCallback(App_Timer0_OVF_Action);
+
+    __asm__ volatile ("sei" ::: "memory");
 
     HLCD_voidGoToPos(LCDROW1, col1);
     HLCD_voidSendString((u8 *)"Calculator Ready");
@@ -42,12 +55,10 @@ int main(void)
 
         if (L_u8Key != KEY_NOT_PRESSED)
         {
-            /* ================= Case 1: Digit ================= */
             if ((L_u8Key >= '0') && (L_u8Key <= '9'))
             {
                 if (L_u8State == 2)
                 {
-                    /* Start new calculation */
                     HLCD_voidClearDisplay();
                     L_s32FirstOperand  = 0;
                     L_s32SecondOperand = 0;
@@ -57,7 +68,7 @@ int main(void)
 
                 if (L_u8State == 0)
                 {
-                    if (L_s32FirstOperand < 100000000) /* 9 digits max */
+                    if (L_s32FirstOperand < 100000000)
                     {
                         L_s32FirstOperand = (L_s32FirstOperand * 10) + (L_u8Key - '0');
                         HLCD_voidSendData(L_u8Key);
@@ -72,7 +83,6 @@ int main(void)
                     }
                 }
             }
-            /* ================= Case 2: Operator ================= */
             else if ((L_u8Key == '+') || (L_u8Key == '-') ||
                      (L_u8Key == '*') || (L_u8Key == '/'))
             {
@@ -85,12 +95,10 @@ int main(void)
                 }
                 else if (L_u8State == 1)
                 {
-                    /* User changed the operator before entering the second operand */
                     L_u8Operator = L_u8Key;
                 }
                 else if (L_u8State == 2)
                 {
-                    /* Chain: use previous result as 1st operand */
                     HLCD_voidClearDisplay();
                     L_s32FirstOperand  = L_s32Result;
                     LCD_voidWrite_s32Number(L_s32FirstOperand);
@@ -100,7 +108,6 @@ int main(void)
                     HLCD_voidSendData(L_u8Key);
                 }
             }
-            /* ================= Case 3: Equals ================= */
             else if (L_u8Key == '=')
             {
                 if ((L_u8Operator != 0) && (L_u8State == 1))
@@ -131,7 +138,6 @@ int main(void)
                     L_u8State = 2;
                 }
             }
-            /* ================= Case 4: Clear ================= */
             else if (L_u8Key == 'C')
             {
                 L_s32FirstOperand  = 0;
